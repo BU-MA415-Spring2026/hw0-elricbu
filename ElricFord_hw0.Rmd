@@ -1,0 +1,61 @@
+---
+title: "MA [46]15 Homework 0"
+author: "Elric Ford"
+output: 
+  github_document: default
+  pdf_document: default
+---
+
+```{r stupid}
+#important
+cat(":3\n")
+
+#also important
+library(ggplot2)
+```
+
+```{r plot}
+library(ggplot2)
+
+circle_df <- function(cx, cy, r, n = 400, id = "circle") {
+  t <- seq(0, 2*pi, length.out = n)
+  data.frame(x = cx + r*cos(t), y = cy + r*sin(t), part = id)
+}
+
+arc_right_df <- function(cx, cy, r, amax, n = 500, id = "arc") {
+  t <- seq(-amax, amax, length.out = n)
+  data.frame(x = cx + r*cos(t), y = cy + r*sin(t), part = id)
+}
+
+# : eyes
+dot1 <- circle_df(0.0,  0.35, 0.12, id = "dot1")
+dot2 <- circle_df(0.0, -0.35, 0.12, id = "dot2")
+
+# tuning to keep arcs in frame and some other stuff idk
+cx   <- 0.88
+r3   <- 0.46
+amax <- 1.25
+
+cy_top <- -r3 * sin(amax)
+cy_bot <-  r3 * sin(amax)
+
+top3 <- arc_right_df(cx, cy_top, r3, amax = amax, id = "top3")
+bot3 <- arc_right_df(cx, cy_bot, r3, amax = amax, id = "bot3")
+
+df <- rbind(dot1, dot2, top3, bot3)
+
+# limits to fit arcs
+pad <- 0.08
+xlim <- range(df$x) + c(-pad, pad)
+ylim <- range(df$y) + c(-pad, pad)
+
+#aesthetic stuff!
+ggplot(df, aes(x = x, y = y, group = part)) +
+  geom_path(linewidth = 2.5, lineend = "round") +
+  coord_equal(xlim = xlim, ylim = ylim, expand = FALSE) +
+  theme_void()
+```
+
+```{r also stupid}
+cat(":3c\n")
+```
